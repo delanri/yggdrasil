@@ -1,0 +1,35 @@
+:root {
+  --ink: #121526;
+  --paper: #f3f1ea;
+  --cyan: #00d4ff;
+  --magenta: #ff2a6d;
+  --yellow: #ffe600;
+  --cobalt: #2347ff;
+  --mint: #1ef2b8;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+#app {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Space Grotesk', 'Noto Sans JP', system-ui, -apple-system, sans-serif;
+  user-select: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--magenta);
+  color: #fff;
+}
