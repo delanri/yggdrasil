@@ -1,5 +1,65 @@
 <script setup>
-import { ref, onMounted, onBeforeUnmount } from 'vue'
+import { ref, computed, onMounted, onBeforeUnmount } from 'vue'
+
+const props = defineProps({
+  config: {
+    type: Object,
+    default: () => ({})
+  }
+})
+
+// 标准 Code39 条码编码表（扫码枪/手机可真实扫出专属文字）
+const CODE39 = {
+  '0': 'nnnwwnwnn', '1': 'wnnwnnnnw', '2': 'nnwwnnnnw', '3': 'wnwwnnnnn',
+  '4': 'nnnwwnnnw', '5': 'wnnwwnnnn', '6': 'nnwwwnnnn', '7': 'nnnwnnwnw',
+  '8': 'wnnwnnwnn', '9': 'nnwwnnwnn', 'A': 'wnnnnwnnw', 'B': 'nnwnnwnnw',
+  'C': 'wnwnnwnnn', 'D': 'nnnnwwnnw', 'E': 'wnnnwwnnn', 'F': 'nnwnwwnnn',
+  'G': 'nnnnnwwnw', 'H': 'wnnnnwwnn', 'I': 'nnwnnwwnn', 'J': 'nnnnwwwnn',
+  'K': 'wnnnnnnww', 'L': 'nnwnnnnww', 'M': 'wnwnnnnwn', 'N': 'nnnnwnnww',
+  'O': 'wnnnwnnwn', 'P': 'nnwnwnnwn', 'Q': 'nnnnnnwww', 'R': 'wnnnnnwwn',
+  'S': 'nnwnnnwwn', 'T': 'nnnnwnwwn', 'U': 'wwnnnnnnw', 'V': 'nwwnnnnnw',
+  'W': 'wwwnnnnnn', 'X': 'nwnnwnnnw', 'Y': 'wwnnwnnnn', 'Z': 'nwwnwnnnn',
+  '-': 'nwnnnnwnw', '.': 'wwnnnnwnn', ' ': 'nwwnnnwnn', '$': 'nwnwnwnnn',
+  '/': 'nwnwnnnwn', '+': 'nwnnnwnwn', '%': 'nnnwnwnwn', '*': 'nwnnwnwnn'
+}
+
+const cfg = computed(() => ({
+  logText: 'LOG_09',
+  logX: 44,
+  logY: 40,
+  logSize: 13,
+  barcodeText: 'CYDONIA',
+  barcodeX: 44,
+  barcodeY: 72,
+  barcodeWidth: 16,
+  barcodeHeight: 96,
+  titleText: 'YGGDRASIL',
+  titleX: 46,
+  titleY: 38,
+  titleSize: 24,
+  ...(props.config || {})
+}))
+
+const barcodeData = computed(() => {
+  const raw = String(cfg.value.barcodeText || 'CYDONIA')
+    .toUpperCase()
+    .replace(/[^0-9A-Z\-. $/+%]/g, '')
+  const encoded = `*${raw || 'CYDONIA'}*`
+  const rects = []
+  let y = 0
+  for (let ci = 0; ci < encoded.length; ci++) {
+    const pattern = CODE39[encoded[ci]] || CODE39['-']
+    for (let i = 0; i < pattern.length; i++) {
+      const h = pattern[i] === 'w' ? 2.6 : 1.0
+      if (i % 2 === 0) {
+        rects.push({ y, h })
+      }
+      y += h
+    }
+    y += 1.0 // 字符间窄空隙
+  }
+  return { rects, total: Math.max(y, 1) }
+})
 
 const timecode = ref('00:00:00')
 let startMs = 0
@@ -26,7 +86,6 @@ onBeforeUnmount(() => {
 
 <template>
   <div class="tape-overlay" aria-hidden="true">
-    <!-- 极细观测档案纸颗粒噪点 -->
     <div class="film-grain"></div>
 
     <!-- 四角极细观测框线 -->
@@ -35,33 +94,51 @@ onBeforeUnmount(() => {
     <span class="corner bl"></span>
     <span class="corner br"></span>
 
-    <!-- 左上：极简档案编号 / 时间码 + 竖条形码 -->
-    <div class="meta-tl">
-      <div class="log-line">LOG_09 / {{ timecode }}</div>
-      <svg class="barcode" viewBox="0 0 18 76" fill="currentColor">
-        <rect x="0" y="0" width="18" height="2.2" />
-        <rect x="0" y="4.5" width="18" height="1.1" />
-        <rect x="0" y="8" width="18" height="3.2" />
-        <rect x="0" y="13.5" width="18" height="1.2" />
-        <rect x="0" y="17" width="18" height="1.8" />
-        <rect x="0" y="21.5" width="18" height="4" />
-        <rect x="0" y="28" width="18" height="1.2" />
-        <rect x="0" y="31.5" width="18" height="2.4" />
-        <rect x="0" y="36" width="18" height="1" />
-        <rect x="0" y="39.5" width="18" height="3.4" />
-        <rect x="0" y="45.5" width="18" height="1.5" />
-        <rect x="0" y="49.5" width="18" height="2.6" />
-        <rect x="0" y="54.5" width="18" height="1" />
-        <rect x="0" y="58" width="18" height="3.8" />
-        <rect x="0" y="64.5" width="18" height="1.4" />
-        <rect x="0" y="68.5" width="18" height="2.2" />
-        <rect x="0" y="73" width="18" height="1.2" />
-      </svg>
+    <!-- 左上：档案编号 / 实时时间码 -->
+    <div
+      class="log-line"
+      :style="{
+        left: cfg.logX + 'px',
+        top: cfg.logY + 'px',
+        fontSize: cfg.logSize + 'px'
+      }"
+    >
+      {{ cfg.logText }} / {{ timecode }}
     </div>
 
+    <!-- 专属可扫码 Code39 竖条形码 -->
+    <svg
+      class="barcode"
+      :style="{
+        left: cfg.barcodeX + 'px',
+        top: cfg.barcodeY + 'px',
+        width: cfg.barcodeWidth + 'px',
+        height: cfg.barcodeHeight + 'px'
+      }"
+      :viewBox="`0 0 20 ${barcodeData.total}`"
+      preserveAspectRatio="none"
+      fill="currentColor"
+    >
+      <rect
+        v-for="(r, idx) in barcodeData.rects"
+        :key="idx"
+        x="0"
+        :y="r.y"
+        width="20"
+        :height="r.h"
+      />
+    </svg>
+
     <!-- 右上：站名衬线大字距 -->
-    <div class="meta-tr">
-      <div class="site-title">YGGDRASIL</div>
+    <div
+      class="site-title"
+      :style="{
+        right: cfg.titleX + 'px',
+        top: cfg.titleY + 'px',
+        fontSize: cfg.titleSize + 'px'
+      }"
+    >
+      {{ cfg.titleText }}
     </div>
   </div>
 </template>
@@ -96,40 +173,26 @@ onBeforeUnmount(() => {
 .bl { bottom: 22px; left: 22px; border-width: 0 0 1px 1px; }
 .br { bottom: 22px; right: 22px; border-width: 0 1px 1px 0; }
 
-.meta-tl {
-  position: absolute;
-  top: 40px;
-  left: 44px;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-
 .log-line {
+  position: absolute;
   font-family: 'JetBrains Mono', ui-monospace, monospace;
-  font-size: 13px;
   letter-spacing: 0.16em;
-  color: rgba(43, 76, 126, 0.48);
+  color: rgba(43, 76, 126, 0.52);
+  white-space: nowrap;
 }
 
 .barcode {
-  width: 15px;
-  height: 70px;
-  color: rgba(30, 58, 95, 0.56);
-}
-
-.meta-tr {
   position: absolute;
-  top: 38px;
-  right: 46px;
+  color: rgba(30, 58, 95, 0.62);
 }
 
 .site-title {
+  position: absolute;
   font-family: 'Cormorant Garamond', Georgia, 'Noto Serif SC', serif;
-  font-size: 24px;
   font-weight: 500;
   letter-spacing: 0.42em;
   color: #1e3a5f;
   margin-right: -0.42em;
+  white-space: nowrap;
 }
 </style>

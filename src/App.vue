@@ -4,8 +4,14 @@ import { ref, onMounted, onBeforeUnmount, defineAsyncComponent } from 'vue'
 // 手机端完全不加载 Three.js，仅在桌面端异步挂载画布
 const StageCanvas = defineAsyncComponent(() => import('./components/StageCanvas.vue'))
 import TapeOverlay from './components/TapeOverlay.vue'
+import defaultSceneConfig from './data/sceneConfig.json'
 
 const isMobile = ref(false)
+const overlayConfig = ref({ ...(defaultSceneConfig.overlay || {}) })
+
+function onOverlayUpdate(nextOverlay) {
+  overlayConfig.value = { ...nextOverlay }
+}
 
 function checkViewport() {
   isMobile.value = window.innerWidth <= 820
@@ -37,8 +43,8 @@ onBeforeUnmount(() => {
   </div>
 
   <main v-else class="desktop-stage">
-    <StageCanvas />
-    <TapeOverlay />
+    <StageCanvas @update:overlay="onOverlayUpdate" />
+    <TapeOverlay :config="overlayConfig" />
   </main>
 </template>
 
