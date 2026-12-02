@@ -1,0 +1,276 @@
+{
+  "seed": 23399,
+  "type": "deciduous",
+  "bark": {
+    "type": "Bark001",
+    "maps": {
+      "color": {
+        "metadata": {
+          "version": 4.6,
+          "type": "Texture",
+          "generator": "Texture.toJSON"
+        },
+        "uuid": "471f18cb-75d0-4701-bb4b-8d91714bd6b8",
+        "name": "",
+        "image": "4a2a80dd-04e7-41ad-b608-4c25d0bbb9f9",
+        "mapping": 300,
+        "channel": 0,
+        "repeat": [
+          1,
+          0.1
+        ],
+        "offset": [
+          0,
+          0
+        ],
+        "center": [
+          0,
+          0
+        ],
+        "rotation": 0,
+        "wrap": [
+          1000,
+          1000
+        ],
+        "format": 1023,
+        "internalFormat": null,
+        "type": 1009,
+        "colorSpace": "srgb",
+        "minFilter": 1008,
+        "magFilter": 1006,
+        "anisotropy": 1,
+        "flipY": true,
+        "generateMipmaps": true,
+        "premultiplyAlpha": false,
+        "unpackAlignment": 4
+      },
+      "ao": null,
+      "normal": {
+        "metadata": {
+          "version": 4.6,
+          "type": "Texture",
+          "generator": "Texture.toJSON"
+        },
+        "uuid": "531f47ad-bd39-499b-a991-a2bc07d00ec0",
+        "name": "",
+        "image": "d29562ae-6193-4eea-a69f-6b25cc0ce5f5",
+        "mapping": 300,
+        "channel": 0,
+        "repeat": [
+          1,
+          0.1
+        ],
+        "offset": [
+          0,
+          0
+        ],
+        "center": [
+          0,
+          0
+        ],
+        "rotation": 0,
+        "wrap": [
+          1000,
+          1000
+        ],
+        "format": 1023,
+        "internalFormat": null,
+        "type": 1009,
+        "colorSpace": "",
+        "minFilter": 1008,
+        "magFilter": 1006,
+        "anisotropy": 1,
+        "flipY": true,
+        "generateMipmaps": true,
+        "premultiplyAlpha": false,
+        "unpackAlignment": 4
+      },
+      "roughness": {
+        "metadata": {
+          "version": 4.6,
+          "type": "Texture",
+          "generator": "Texture.toJSON"
+        },
+        "uuid": "1799c7ec-85fc-4258-9c45-5d9fc073d383",
+        "name": "",
+        "image": "c418de4d-2e25-4aa9-a903-74fd09a42dbb",
+        "mapping": 300,
+        "channel": 0,
+        "repeat": [
+          1,
+          0.1
+        ],
+        "offset": [
+          0,
+          0
+        ],
+        "center": [
+          0,
+          0
+        ],
+        "rotation": 0,
+        "wrap": [
+          1000,
+          1000
+        ],
+        "format": 1023,
+        "internalFormat": null,
+        "type": 1009,
+        "colorSpace": "",
+        "minFilter": 1008,
+        "magFilter": 1006,
+        "anisotropy": 1,
+        "flipY": true,
+        "generateMipmaps": true,
+        "premultiplyAlpha": false,
+        "unpackAlignment": 4
+      }
+    },
+    "tint": 16774097,
+    "flatShading": false,
+    "textured": true,
+    "textureScale": {
+      "x": 1,
+      "y": 10
+    }
+  },
+  "branch": {
+    "levels": 3,
+    "angle": {
+      "1": 64,
+      "2": 43,
+      "3": 36
+    },
+    "children": {
+      "0": 10,
+      "1": 5,
+      "2": 3
+    },
+    "force": {
+      "direction": {
+        "x": 0.02,
+        "y": 1,
+        "z": 0
+      },
+      "strength": 0.02
+    },
+    "gnarliness": {
+      "0": -0.05,
+      "1": 0.16,
+      "2": -0.06,
+      "3": 0.09
+    },
+    "length": {
+      "0": 30.9,
+      "1": 29.7,
+      "2": 21.3,
+      "3": 17.7
+    },
+    "radius": {
+      "0": 5,
+      "1": 0.5,
+      "2": 0.79,
+      "3": 1.14
+    },
+    "sections": {
+      "0": 16,
+      "1": 9,
+      "2": 8,
+      "3": 3
+    },
+    "segments": {
+      "0": 12,
+      "1": 5,
+      "2": 3,
+      "3": 3
+    },
+    "start": {
+      "1": 0.34,
+      "2": 0.1,
+      "3": 0
+    },
+    "taper": {
+      "0": 0.43,
+      "1": 0.38,
+      "2": 0.69,
+      "3": 0.75
+    },
+    "twist": {
+      "0": -0.23,
+      "1": 0.41,
+      "2": 0,
+      "3": 0
+    }
+  },
+  "leaves": {
+    "type": "oak",
+    "map": {
+      "metadata": {
+        "version": 4.6,
+        "type": "Texture",
+        "generator": "Texture.toJSON"
+      },
+      "uuid": "969e7fb2-8183-4ad9-92b7-7c6ae15440d2",
+      "name": "",
+      "image": "45f0b1a1-9ea2-4f21-ae8f-1a9c14b34feb",
+      "mapping": 300,
+      "channel": 0,
+      "repeat": [
+        1,
+        1
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "center": [
+        0,
+        0
+      ],
+      "rotation": 0,
+      "wrap": [
+        1001,
+        1001
+      ],
+      "format": 1023,
+      "internalFormat": null,
+      "type": 1009,
+      "colorSpace": "srgb",
+      "minFilter": 1008,
+      "magFilter": 1006,
+      "anisotropy": 1,
+      "flipY": true,
+      "generateMipmaps": true,
+      "premultiplyAlpha": true,
+      "unpackAlignment": 4
+    },
+    "billboard": "double",
+    "angle": 27,
+    "count": 16,
+    "start": 0.13,
+    "size": 5.5,
+    "sizeVariance": 0.83,
+    "tint": 14013901,
+    "alphaTest": 0.68,
+    "roundedNormals": true
+  },
+  "trellis": {
+    "enabled": false,
+    "position": {
+      "x": 0,
+      "y": 0,
+      "z": 1.3
+    },
+    "width": 20,
+    "height": 32,
+    "spacing": 4,
+    "force": {
+      "strength": 0.014,
+      "maxDistance": 18.2,
+      "falloff": 1.3
+    },
+    "cylinderRadius": 0.08,
+    "visible": true,
+    "color": 5519173
+  }
+}
