@@ -1,58 +1,26 @@
 {
-  "light": {
-    "x": -0.4,
-    "y": 1.5,
-    "z": -0.7,
-    "intensity": 1.32
-  },
-  "toon": {
-    "midThreshold": -0.11,
-    "highThreshold": 0.17,
-    "highlightColor": "#F1F3F6",
-    "midColor": "#D2D8E0",
-    "shadowColor": "#8899B2"
-  },
-  "style": {
-    "outerOutlineEnabled": true,
-    "outerOutlineWidth": 1.5,
-    "outerOutlineColor": "#3A5070",
-    "outerOutlineOpacity": 0.78,
-    "outlineTrunk": true,
-    "outlineBranches": false,
-    "outlineLeaves": false,
-    "outlineWidth": 1,
-    "outlineColor": "#3A5070",
-    "steps": 3,
-    "trunkSoftness": 0.02,
-    "leavesSoftness": 0.06
-  },
-  "fog": {
-    "height": 0,
-    "spread": 1,
-    "softness": 0.45,
-    "opacity": 0.84,
-    "color": "#86B8E8",
-    "horizonColor": "#A2D2FF",
-    "midSkyColor": "#3A5A8C",
-    "zenithColor": "#1B2B48"
-  },
   "camera": {
-    "x": 0.65,
-    "y": -4.24,
-    "z": 9.32,
-    "targetX": -0.3,
-    "targetY": -0.3,
-    "targetZ": 0.8,
-    "fov": 45
+    "x": 0,
+    "y": 0.15,
+    "z": 20.5,
+    "targetX": 0,
+    "targetY": 0.15,
+    "targetZ": 0,
+    "fov": 38
   },
   "tree": {
-    "trunkThickness": 1.85,
-    "rootLength": 1,
-    "rootCount": 11,
-    "vineEnabled": true,
-    "vineCount": 24,
-    "vineLength": 1,
-    "vineThickness": 1,
-    "vineCurve": 0.5
+    "height": 10.8,
+    "centerY": 0,
+    "codeOpacity": 0.68,
+    "codeSpeed": 0.015,
+    "cutStrength": 0.85,
+    "glitchAmount": 1.15
+  },
+  "blueprint": {
+    "opacity": 0.42
+  },
+  "fog": {
+    "opacity": 0.82,
+    "height": 0.15
   }
 }

@@ -1,60 +1,84 @@
 import * as THREE from 'three'
 import { WORLDS } from '../../data/worlds.js'
 import { PALETTE } from '../../data/palette.js'
-import {
-  createSculptureObject,
-  createBlueprintLineMaterial
-} from '../materials/sculptureToon.js'
 
 /**
- * 阶段 1 世界占位几何体：
- * 严格遵循设计书总规则：主人未定具体内容前只放克制的占位几何体，颜色取自 palette.js。
+ * 阶段 1 世界占位节点（极简测绘准星锚点）：
+ * 取消出戏的大号菱形块，改用极细测绘圆环 + 十字刻线 + 克制的代表色中心点。
  */
-export function buildWorldPlaceholders() {
+export function buildWorldPlaceholders(toWorld) {
   const group = new THREE.Group()
   const nodes = []
+  const disposables = []
 
-  WORLDS.forEach((world, idx) => {
+  WORLDS.forEach((world) => {
     const nodeGroup = new THREE.Group()
-    nodeGroup.position.set(...world.position)
+    const { u, v, z } = world.anchor
+    nodeGroup.position.copy(toWorld(u, v, z))
 
     const isCore = world.id === 'delanri'
-    const coreGeo = isCore
-      ? new THREE.OctahedronGeometry(0.36, 0)
-      : new THREE.OctahedronGeometry(0.28, 0)
+    const radius = isCore ? 0.22 : 0.16
 
-    const core = createSculptureObject(
-      coreGeo,
-      {
-        highlightColor: world.color,
-        midColor: world.color,
-        shadowColor: world.id === 'corvyn' ? PALETTE.worlds.corvyn : PALETTE.treeShadow,
-        rimColor: world.accent || PALETTE.blueprintBright,
-        rimStrength: 0.75,
-        fogInfluence: 0.05
-      },
-      0.018
-    )
+    // 1. 克制的中心微点（取世界主人代表色）
+    const coreGeo = new THREE.CircleGeometry(isCore ? 0.055 : 0.042, 20)
+    const coreMat = new THREE.MeshBasicMaterial({
+      color: world.color,
+      transparent: true,
+      opacity: 0.92,
+      depthWrite: false
+    })
+    const core = new THREE.Mesh(coreGeo, coreMat)
+    core.renderOrder = 22
     nodeGroup.add(core)
 
-    // 外圈极细蓝图定位框环
-    const ringGeo = new THREE.EdgesGeometry(new THREE.OctahedronGeometry(isCore ? 0.56 : 0.44, 0))
-    const ringWire = new THREE.LineSegments(
-      ringGeo,
-      createBlueprintLineMaterial({ color: PALETTE.blueprintBright, opacity: 0.72 })
-    )
+    // 2. 外圈极细测绘圆环
+    const ringPoints = []
+    const segs = 36
+    for (let i = 0; i <= segs; i++) {
+      const a = (i / segs) * Math.PI * 2
+      ringPoints.push(new THREE.Vector3(Math.cos(a) * radius, Math.sin(a) * radius, 0))
+    }
+    const ringGeo = new THREE.BufferGeometry().setFromPoints(ringPoints)
+    const ringMat = new THREE.LineBasicMaterial({
+      color: PALETTE.codeFlow,
+      transparent: true,
+      opacity: 0.85,
+      depthWrite: false
+    })
+    const ringWire = new THREE.Line(ringGeo, ringMat)
+    ringWire.renderOrder = 21
     nodeGroup.add(ringWire)
 
-    group.add(nodeGroup)
-    nodes.push({
-      world,
-      group: nodeGroup,
-      core,
-      ringWire,
-      baseY: world.position[1],
-      phase: idx * 0.9
+    // 3. 四向极细准星刻线
+    const tickIn = radius + 0.04
+    const tickOut = radius + 0.13
+    const tickPts = [
+      new THREE.Vector3(-tickOut, 0, 0), new THREE.Vector3(-tickIn, 0, 0),
+      new THREE.Vector3(tickIn, 0, 0), new THREE.Vector3(tickOut, 0, 0),
+      new THREE.Vector3(0, -tickOut, 0), new THREE.Vector3(0, -tickIn, 0),
+      new THREE.Vector3(0, tickIn, 0), new THREE.Vector3(0, tickOut, 0)
+    ]
+    const tickGeo = new THREE.BufferGeometry().setFromPoints(tickPts)
+    const tickMat = new THREE.LineBasicMaterial({
+      color: PALETTE.blueprint,
+      transparent: true,
+      opacity: 0.75,
+      depthWrite: false
     })
+    const ticks = new THREE.LineSegments(tickGeo, tickMat)
+    ticks.renderOrder = 21
+    nodeGroup.add(ticks)
+
+    group.add(nodeGroup)
+    nodes.push({ world, group: nodeGroup, core, ringWire })
+    disposables.push(coreGeo, coreMat, ringGeo, ringMat, tickGeo, tickMat)
   })
 
-  return { group, nodes }
+  return {
+    group,
+    nodes,
+    dispose() {
+      disposables.forEach((d) => d.dispose())
+    }
+  }
 }

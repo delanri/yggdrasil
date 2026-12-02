@@ -1,7 +1,9 @@
 import { PALETTE } from './palette.js'
 
 /**
- * 世界清单数据（阶段 1：位置、机位与占位数据）
+ * 世界清单数据（阶段 1：位置与占位数据）
+ * anchor：挂在剪影树平面上的位置。u 从左到右 0→1，v 从下到上 0→1（按剪影遮罩图算），
+ * z 是离树平面的前后距离。换剪影图后只需微调这里。
  * 所有未定面向访客的文案严格留作 TODO_TEXT。
  */
 export const WORLDS = [
@@ -12,7 +14,7 @@ export const WORLDS = [
     rune: 'ᚦ',
     owner: 'Delanri',
     status: 'PLACEHOLDER',
-    position: [0.05, 2.2, 0.95],
+    anchor: { u: 0.57, v: 0.31, z: 0.4 },
     color: PALETTE.worlds.delanri,
     subtitle: 'TODO_TEXT'
   },
@@ -23,7 +25,7 @@ export const WORLDS = [
     rune: 'ᚺ',
     owner: 'Corvyn',
     status: 'PLACEHOLDER',
-    position: [0.25, 9.6, 0.25],
+    anchor: { u: 0.54, v: 0.93, z: 0.4 },
     color: PALETTE.worlds.corvyn,
     accent: PALETTE.worlds.corvynAccent,
     subtitle: 'TODO_TEXT'
@@ -35,7 +37,7 @@ export const WORLDS = [
     rune: 'ᛟ',
     owner: 'Auren',
     status: 'PLACEHOLDER',
-    position: [-1.45, -2.55, 1.85],
+    anchor: { u: 0.39, v: 0.07, z: 1.2 },
     color: PALETTE.worlds.auren,
     subtitle: 'TODO_TEXT'
   },
@@ -46,7 +48,7 @@ export const WORLDS = [
     rune: 'ᚱ',
     owner: 'Delanri',
     status: 'PLACEHOLDER',
-    position: [3.2, 1.35, 1.15],
+    anchor: { u: 0.8, v: 0.63, z: 0.4 },
     color: PALETTE.worlds.neutral,
     subtitle: 'TODO_TEXT'
   },
@@ -57,7 +59,7 @@ export const WORLDS = [
     rune: 'ᛗ',
     owner: 'Delanri',
     status: 'TBD',
-    position: [-3.4, 4.4, 0.55],
+    anchor: { u: 0.19, v: 0.67, z: 0.4 },
     color: PALETTE.worlds.neutral,
     subtitle: 'TODO_TEXT'
   },
@@ -68,7 +70,7 @@ export const WORLDS = [
     rune: 'ᛉ',
     owner: 'Delanri',
     status: 'TBD',
-    position: [3.65, 5.1, -0.65],
+    anchor: { u: 0.78, v: 0.82, z: 0.4 },
     color: PALETTE.worlds.neutral,
     subtitle: 'TODO_TEXT'
   }

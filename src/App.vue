@@ -3,6 +3,7 @@ import { ref, onMounted, onBeforeUnmount, defineAsyncComponent } from 'vue'
 
 // 手机端完全不加载 Three.js，仅在桌面端异步挂载画布
 const StageCanvas = defineAsyncComponent(() => import('./components/StageCanvas.vue'))
+import TapeOverlay from './components/TapeOverlay.vue'
 
 const isMobile = ref(false)
 
@@ -37,6 +38,7 @@ onBeforeUnmount(() => {
 
   <main v-else class="desktop-stage">
     <StageCanvas />
+    <TapeOverlay />
   </main>
 </template>
 
@@ -46,7 +48,7 @@ onBeforeUnmount(() => {
   width: 100%;
   height: 100%;
   overflow: hidden;
-  background-color: #1b2b48;
+  background-color: #f2f5f9;
 }
 
 .mobile-gate {
